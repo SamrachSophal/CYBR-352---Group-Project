@@ -234,7 +234,8 @@ capture_pings() {
         rm -f "$err_file"
     fi
 
-    awk 'END { print NR }' "$out"
+    # Count non-empty lines only (tcpdump prints a trailing blank line on SIGINT).
+    awk 'NF { count++ } END { print count + 0 }' "$out"
 }
 
 # Pull the unique IPv4 source addresses from a raw tcpdump capture of inbound
